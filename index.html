@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>头盔贴纸切分 · Helmet Art Pipeline</title>
+<style>
+:root{--ink:#17343f;--teal:#0b7a73;--amber:#cf7a2b;--paper:#f3f0e8;--card:#fffdf8;--line:#d8d3c5;--muted:#607278}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font:15px/1.75 "Noto Sans SC","Microsoft YaHei UI",system-ui,sans-serif;color:var(--ink);background:radial-gradient(1100px 500px at 88% -10%,rgba(11,122,115,.16),transparent 60%),radial-gradient(900px 500px at 0 105%,rgba(207,122,43,.13),transparent 60%),var(--paper);min-height:100vh}
+main{max-width:1160px;margin:0 auto;padding:26px 20px 52px}a{color:var(--teal)}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:4px 4px 16px}.topbar b{font-size:16px;letter-spacing:.2px}.topbar nav{display:flex;gap:14px;flex-wrap:wrap;font-size:13px}.topbar nav a{text-decoration:none;font-weight:600}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:#e7f2ee;border:1px solid #c6dfd6;color:#0d655e;font-size:12px;font-weight:700;letter-spacing:.3px}
+.hero{background:linear-gradient(135deg,rgba(255,253,248,.97),rgba(247,250,245,.92));border:1px solid var(--line);border-radius:22px;padding:30px 32px;box-shadow:0 18px 48px rgba(20,48,58,.1)}
+h1{margin:12px 0 8px;font-size:clamp(27px,4vw,42px);line-height:1.22;letter-spacing:.2px}.hero .sub{margin:0;color:#405a62;max-width:880px;font-size:16px}.hero .sub + .sub{margin-top:8px}
+.cta{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}.btn{display:inline-flex;align-items:center;padding:10px 17px;border-radius:11px;font-weight:700;text-decoration:none;border:1px solid #cbd7cf;background:#fff;color:var(--ink)}.btn.primary{background:linear-gradient(135deg,#0b746d,#0f8e83);border-color:#0b746d;color:#fff;box-shadow:0 8px 18px rgba(11,122,115,.24)}.btn.warm{background:linear-gradient(135deg,#c97426,#e09a4d);border-color:#c97426;color:#fff}
+section{margin-top:30px}.secHead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 2px 10px}h2{margin:0;font-size:22px;letter-spacing:.2px}.secHead small{color:var(--muted);font-size:12px}.lead{margin:8px 2px 14px;color:#405a62}.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;box-shadow:0 8px 24px rgba(20,48,58,.06)}
+.cover{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}.cover figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 8px 20px rgba(20,48,58,.07)}.cover a{display:block;text-decoration:none;color:inherit}.cover img{display:block;width:100%;height:auto;aspect-ratio:1180/1040;object-fit:contain;background:#f1eee6}.cover figcaption{padding:7px 10px;font-size:12.5px;font-weight:700;color:#174e58;display:flex;justify-content:space-between;gap:6px}.cover figcaption small{font-weight:400;color:var(--muted)}
+.realgrid{display:grid;grid-template-columns:1.25fr .85fr;gap:12px;align-items:start}.realgrid figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 8px 24px rgba(20,48,58,.07)}.realgrid a{display:block}.realgrid img{width:100%;height:auto;object-fit:contain;display:block;background:#f4f1e9}.realgrid .stack{display:flex;flex-direction:column;gap:12px}.realgrid .stack figure{min-height:0}.realgrid .stack img{object-fit:contain;height:auto}.caption{display:block;padding:8px 12px;font-size:12.5px;color:var(--muted);background:#fffdf8}.realnote{margin:10px 2px 0;color:var(--muted);font-size:12.5px}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}.how div{padding:12px 14px;border:1px solid #e2ddd0;border-radius:12px;background:#fff;font-size:13px;line-height:1.65}.how b{display:block;color:#174e58;margin-bottom:2px}
+.callout{margin:8px 0 4px;padding:12px 15px;border-left:4px solid #d9a35b;background:#fff8ea;border-radius:0 12px 12px 0;color:#5d4a2f;font-size:13.5px}.callout code{font-family:ui-monospace,Consolas,monospace;background:#f3ead8;padding:1px 5px;border-radius:4px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:14px}.card{display:flex;flex-direction:column;gap:7px;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--card);text-decoration:none;color:var(--ink);box-shadow:0 8px 22px rgba(20,48,58,.06);transition:.16s}.card:hover{transform:translateY(-2px);border-color:#9fc8bd}.card .num{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-weight:800;color:#fff;background:linear-gradient(145deg,#0d746d,#1a9a8e)}.card h3{margin:4px 0 2px;font-size:18px}.card h3 span{font-weight:400;font-size:13px;color:var(--muted);margin-left:5px}.card p{margin:0;color:#52676d;font-size:13px;line-height:1.65}.card .go{font-size:13px;font-weight:700;color:var(--teal);margin-top:auto}
+details.technical{margin-top:30px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 20px;box-shadow:0 8px 24px rgba(20,48,58,.05)}details.technical summary{cursor:pointer;font-weight:700;font-size:16px;color:#174e58}details.technical .inner{margin-top:12px}details.technical h2{font-size:18px}details.technical section{margin-top:20px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.stat{padding:11px 13px;border:1px solid #e4dfd2;border-radius:12px;background:#fff}.stat b{display:block;font-size:21px;color:var(--teal);line-height:1.25}.stat small{color:var(--muted);font-size:11.5px}
+.links{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.links a{display:block;padding:10px 12px;border:1px solid #e2ddd0;border-radius:11px;background:#fff;text-decoration:none;font-weight:700;font-size:13.5px}.links a small{display:block;color:var(--muted);font-weight:400;font-size:11.5px;margin-top:1px}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:7px 9px;border-bottom:1px solid #e8e2d6;text-align:left}th{color:var(--muted);font-weight:600;font-size:12px;background:#faf8f3}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:12px}img.shot{width:100%;height:auto;border-radius:12px;border:1px solid var(--line);display:block}.note{margin:10px 0 0;color:var(--muted);font-size:12.5px}.note code{font-family:ui-monospace,Consolas,monospace;color:#2f5a62;background:#edf1ec;padding:1px 5px;border-radius:4px;font-size:12px}
+.stages{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.stage{padding:11px 13px;border:1px solid #e2ddd0;border-radius:12px;background:#fff;font-size:13px}.stage b{display:block;color:#174e58;font-size:13.5px}.stage small{color:var(--muted);font-size:11.5px;line-height:1.55;display:block}
+footer{text-align:center;color:#6e7f83;font-size:12px;margin-top:28px;line-height:1.9}footer a{color:var(--teal)}
+@media(max-width:900px){.grid,.how,.stages{grid-template-columns:1fr}.cover{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}.links,.compare{grid-template-columns:1fr}.realgrid{grid-template-columns:1fr}.realgrid .stack{grid-template-rows:auto auto}}
+</style></head><body><main>
+<div class="topbar"><b>Helmet Art Pipeline</b><nav><a href="#real">真实头盔</a><a href="#demo">合成示例</a><a href="https://github.com/blyatgu/helmet-art-pipeline/blob/main/helmet_atlas/docs/切分算法说明.md">切分算法</a><a href="https://github.com/blyatgu/helmet-art-pipeline">GitHub 源码</a><a href="https://github.com/blyatgu/helmet-art-pipeline/releases/tag/v1.1.0">下载模型</a></nav></div>
+
+<section class="hero">
+  <span class="badge">REAL HELMET · 40 片真实形状</span>
+  <h1>把一张图，切成 40 片能贴在真实头盔上的贴纸</h1>
+  <p class="sub">主壳 <b>24</b> 片 + 帽檐 <b>16</b> 片。先按真实头盔曲面分片、摊平成毫米轮廓，再用三维位置把画面取到每一片上，最后套真实蒙版裁切、加中缝过渡、出刀线和 1:1 试贴 PDF。</p>
+  <p class="sub">原始头盔模型、真实展开数据、40 片蒙版和 1:1 试贴 PDF 都在 GitHub 仓库里；切分原理和算法有完整说明，取景、裁切、出图代码可以直接运行。上游“扫描 → 分片 → 展开数据”的构建脚本没有公开，公开的是展开结果和下游代码。</p>
+  <p class="sub">下面先看 <b>02–05 原成品封面</b>（作者授权公开）；再往下是用真实头盔数据切一张新画中性图得到的 40 片轮廓、装配预览和展开热图。</p>
+  <div class="cover" id="cover">
+    <figure><a href="https://github.com/blyatgu/helmet-art-pipeline/tree/main/original_results"><img src="real/cover_02_saturn.jpg" alt="02 土星环下 成品封面"></a><figcaption><span>02 · 土星环下</span><small>成品</small></figcaption></figure>
+    <figure><a href="https://github.com/blyatgu/helmet-art-pipeline/tree/main/original_results"><img src="real/cover_03_tokyo.jpg" alt="03 夜渡东京湾 成品封面"></a><figcaption><span>03 · 夜渡东京湾</span><small>成品</small></figcaption></figure>
+    <figure><a href="https://github.com/blyatgu/helmet-art-pipeline/tree/main/original_results"><img src="real/cover_04_flower.jpg" alt="04 花岸守望 成品封面"></a><figcaption><span>04 · 花岸守望</span><small>成品</small></figcaption></figure>
+    <figure><a href="https://github.com/blyatgu/helmet-art-pipeline/tree/main/original_results"><img src="real/cover_05_peaks.jpg" alt="05 群峰引航 成品封面"></a><figcaption><span>05 · 群峰引航</span><small>成品</small></figcaption></figure>
+  </div>
+  <p class="realnote" style="margin-top:8px">封面是原五款成品中的后四款（作者授权公开）；完整单款成品包在 <a href="https://github.com/blyatgu/helmet-art-pipeline/releases/tag/v1.1.0">Release v1.1.0</a> 附件，预览与清单见 <a href="https://github.com/blyatgu/helmet-art-pipeline/tree/main/original_results">original_results/</a>。01 款未上传。</p>
+  <div class="cta"><a class="btn primary" href="#real">先看真实头盔切出来的样子 ↓</a><a class="btn" href="https://github.com/blyatgu/helmet-art-pipeline/blob/main/helmet_atlas/docs/切分算法说明.md">它是怎么切的（算法）</a><a class="btn" href="https://github.com/blyatgu/helmet-art-pipeline/releases/tag/v1.1.0">下载原始头盔模型</a><a class="btn" href="https://github.com/blyatgu/helmet-art-pipeline">打开 GitHub 仓库</a></div>
+</section>
+
+<section id="real">
+  <div class="secHead"><h2>真实头盔切出来的样子</h2><small>用原始模型 / 真实展开数据切新画的中性测试图，不是原五款作品</small></div>
+  <div class="realgrid">
+    <figure><a href="real/40片真实轮廓总览.jpg"><img src="real/40片真实轮廓总览.jpg" alt="40 片真实头盔形状贴纸轮廓总览"></a><span class="caption">40 片真实轮廓：主壳 H01–H12 ×2 与帽檐 V01–V08 ×2；白/黄线是真实刀线形状</span></figure>
+    <div class="stack">
+      <figure><a href="real/装配_右侧.jpg"><img src="real/装配_右侧.jpg" alt="中性测试图贴在真实头盔上的右侧装配预览"></a><span class="caption">贴到真实头盔模型上的装配预览（中性测试图）</span></figure>
+      <figure><a href="real/02_展开伸缩热图.png"><img src="real/02_展开伸缩热图.png" alt="真实头盔 40 片展开伸缩热图"></a><span class="caption">曲面摊平后的局部伸缩：主壳 P95 0.501%，帽檐 P95 0.035%</span></figure>
+    </div>
+  </div>
+  <div class="how">
+    <div><b>1 · 分片</b>按棱线、曲率、安装孔和结构边界把真实外壳分成 24 + 16 个闭合片；每片一个真实毫米轮廓，不是矩形。</div>
+    <div><b>2 · 展开</b>每片做近等距优化，让平面上两个主方向的伸缩都尽量接近 1；共 565,518 个三角形。</div>
+    <div><b>3 · 出图</b>用每片的三维位置场反投影取景，套真实蒙版裁切；02–05 款在中缝 20 mm 内做 C1 平滑过渡。</div>
+  </div>
+  <p class="realnote">完整过程、公式和每个阶段用的算法见 <a href="https://github.com/blyatgu/helmet-art-pipeline/blob/main/helmet_atlas/docs/切分算法说明.md">切分算法说明</a>；模型和切分资产在 <a href="https://github.com/blyatgu/helmet-art-pipeline/tree/main/helmet_atlas">helmet_atlas/</a>；1:1 试贴 PDF 在 <a href="https://github.com/blyatgu/helmet-art-pipeline/tree/main/helmet_atlas/real_cut_demo/pdf">real_cut_demo/pdf/</a>。</p>
+</section>
+
+<section id="demo">
+  <div class="secHead"><h2>接着玩：离线可动示例（不是真实头盔）</h2><small>三款原创程序化场景 · 每款 3 个可动元素 · 3 款 / 9 个透明图层（9 层）</small></div>
+  <p class="lead">下面这部分和上面的真实头盔是两套内容：它是仓库里的<b>中性合成示例</b>——中性 2D 半壳网格、中性椭球 3D 预览，用三款原创程序化场景展示换图、透明图层、工作台、3D 预览和打包流程。它不是真实头盔几何，也不是原五款作品。</p>
+  <div class="cta"><a class="btn primary" href="viewer.html">打开中性椭球 3D 预览（联动工作台） →</a><a class="btn warm" href="workbench.html">打开可动要素工作台 →</a><a class="btn" href="preview/atlas_overview.jpg">看示例分片总览</a><a class="btn" href="preview/inpaint_overview.jpg">看局部补全效果</a></div>
+  <div class="grid">
+<a class="card" href="workbench.html?design=01">
+          <div class="num">01</div>
+          <div><h3>Sunrise Ridge <span>晨曦山脊</span></h3>
+          <p>3 个透明图层：Morning Sun · Hot-air Balloon · Retro Camper Van</p></div>
+          <span class="go">打开工作台 →</span></a>
+<a class="card" href="workbench.html?design=02">
+          <div class="num">02</div>
+          <div><h3>Moon Harbor <span>月夜港湾</span></h3>
+          <p>3 个透明图层：Full Moon · Cliff Lighthouse · Red Sailboat</p></div>
+          <span class="go">打开工作台 →</span></a>
+<a class="card" href="workbench.html?design=03">
+          <div class="num">03</div>
+          <div><h3>Aurora Lake <span>极光湖畔</span></h3>
+          <p>3 个透明图层：Aurora Curtains · Warm Log Cabin · Red Canoe</p></div>
+          <span class="go">打开工作台 →</span></a>
+  </div>
+  <p class="note">工作台可以拖动、缩放、旋转 9 个透明图层并导出 PNG / 布局 JSON；3D 预览用中性椭球壳面，WebGL 不可用时自动回退 2D。底图由真实本地 Stable Diffusion 1.5 Inpainting 对原图实际局部重绘生成（provider <code>sd15-inpaint</code>；权重由使用者自备、不随仓库分发；公开新写中性 prompt 见 <code>examples/demo_prompts.json</code>），不是独立背景渲染。</p>
+</section>
+
+<details class="technical">
+<summary>技术细节：合成示例的实测数据、接缝/补全、校验与可下载产物（点开看）</summary>
+<div class="inner">
+<section>
+  <div class="secHead"><h2>本次端到端实测</h2><small>新生成结果；详细哈希/清单见 pipeline_report.json、release_report.json、assets/data/*.json</small></div>
+    <div class="stats">
+      <div class="stat"><b>120</b><small>原色分片（3 款 × 40：H 24 + V 16）</small></div>
+      <div class="stat"><b>120</b><small>RGBA 透明分片 / 120 SVG + 120 DXF 刀线</small></div>
+      <div class="stat"><b>6</b><small>1:1 mm 校样 PDF（H/V × 3 款）</small></div>
+      <div class="stat"><b>0</b><small>局部补全编辑区外改动像素（必须 0）</small></div>
+      <div class="stat"><b>0</b><small>可动底图编辑区外改动像素（必须 0）</small></div>
+      <div class="stat"><b>0</b><small>透明图层实心区还原差异像素（必须 0）</small></div>
+      <div class="stat"><b>3,329,519</b><small>离线工作台 HTML 字节数（单文件）</small></div>
+      <div class="stat"><b>PASS</b><small>发布演练：清单/校验/zip/解包自检/升级→回滚（详见 release_report.json）</small></div>
+    </div>
+    <p class="note">中缝融合：02/03 启用 ±20 mm C1，中缝最大通道差由 62 降为 0；01 镜像跳过。面板条带外改动与编辑区外改动均为 0。</p>
+</section>
+<section>
+  <div class="secHead"><h2>阶段 1/2/3：母图 → 分片/刀线/校样 → 中缝</h2><small>完整逐片与 PDF 位于构建产物 <code>work/stages/</code>（不入 Git）</small></div>
+  <div class="panel"><div class="compare">
+    <a href="preview/masters_overview.jpg"><img class="shot" src="preview/masters_overview.jpg" alt="左右母图与左右构图"></a>
+    <a href="preview/atlas_overview.jpg"><img class="shot" src="preview/atlas_overview.jpg" alt="分片中缝融合前后"></a>
+  </div>
+  <table><thead><tr><th>款</th><th>名称</th><th>左图规则</th><th>中缝</th><th>融合前最大差</th><th>融合后最大差</th><th>受影响分片</th></tr></thead><tbody>
+  <tr><td>01</td><td>Sunrise Ridge</td><td>mirror</td><td>skipped_mirrored</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>02</td><td>Moon Harbor</td><td>independent_variant</td><td>blended_c1</td><td>62</td><td>0</td><td>16</td></tr>
+<tr><td>03</td><td>Aurora Lake</td><td>independent_variant</td><td>blended_c1</td><td>121</td><td>0</td><td>16</td></tr>
+  </tbody></table>
+  <p class="note">中缝融合按真实毫米坐标（4 px/mm，半壳宽 239.75 mm，带宽 20 mm）。中性网格：H 3×4×2=24 片、V 2×4×2=16 片；每片有原色 PNG、RGBA 透明片、SVG/DXF 刀线与 1:1 mm 校样 PDF。</p></div>
+</section>
+<section>
+  <div class="secHead"><h2>阶段 4：真实局部补全 + 透明可动图层</h2><small>补全对原图实际运行；底图不是独立渲染的背景</small></div>
+  <div class="panel"><a href="preview/inpaint_overview.jpg"><img class="shot" src="preview/inpaint_overview.jpg" alt="局部补全：原图、编辑区、补全底图"></a>
+  <table><thead><tr><th>款</th><th>编辑区 px</th><th>区内改动 px</th><th>区外改动 px</th><th>补全 provider</th></tr></thead><tbody>
+  <tr><td>01</td><td>444,050</td><td>430,558</td><td><b>0</b></td><td>sd15-inpaint</td></tr>
+<tr><td>02</td><td>408,516</td><td>395,375</td><td><b>0</b></td><td>sd15-inpaint</td></tr>
+<tr><td>03</td><td>595,256</td><td>577,654</td><td><b>0</b></td><td>sd15-inpaint</td></tr>
+  </tbody></table>
+  <p class="note">先把 3 个元素蒙版并集外扩 10 px 得到 E，再仅对 E 内运行 <code>sd15-inpaint</code>（real local Stable Diffusion 1.5 Inpainting; caller-supplied weights; explicit public neutral demo prompts），向内羽化 7 px 回贴，最后强制区外等于原图。透明层由补全底图 + 原始图 + 蒙版生成；硬约束（编辑区外=0、蒙版外叠层=0、实心区还原=0）由 <code>build_movable_assets</code> 断言。</p></div>
+</section>
+<section>
+  <div class="secHead"><h2>可复用产物与入口</h2><small>全部相对路径、可离线查看；查看器/工作台/清单均已提交</small></div>
+  <div class="panel"><div class="links">
+    <a href="workbench.html">离线可动要素工作台 <small>9 层 · 显隐/拖动/缩放/旋转/对照/导出 PNG/布局 JSON</small></a>
+    <a href="viewer.html">中性 WebGL 3D 预览 + 工作台联动 <small>壳面纹理显示 + iframe postMessage 协议</small></a>
+    <a href="preview/demo_overview.jpg">原图 vs 局部补全底图 <small>三款上下对照</small></a>
+    <a href="assets/preview/transparent_layers_overview.jpg">透明图层总览 <small>9 个 RGBA 图层棋盘格</small></a>
+    <a href="seam/compare.jpg">独立接缝融合前后对比 <small>C1 权重曲线实测（≤20 mm 之外不改）</small></a>
+    <a href="assets/data/manifest.json">资产清单 / 质量核验 <small>manifest.json / quality.json</small></a>
+  </div></div>
+</section>
+<section>
+  <div class="secHead"><h2>阶段 5/6/7：工作台、预览宿主、打包/回滚</h2><small>对应原 05、06、09/11/12/交付自检 的可运行等价实现</small></div>
+  <div class="stages">
+    <div class="stage"><b>05 单文件工作台</b><small>3 款 / 9 层 / 3,329,519 B；内嵌完整 MITNC 许可、合成示例标识、viewerHref 联动。</small></div>
+    <div class="stage"><b>06 中性 3D 宿主</b><small>3 款纹理，490,350 B；WebGL 椭球壳面（失败时自动 2D 回退），iframe 加载工作台并按原 postMessage 协议带回款号。</small></div>
+    <div class="stage"><b>07 发布流水线</b><small>清单 + SHA256SUMS + zip；解包自检；v1→v2 升级后回滚至 v1；本次构建真实执行并通过，详见 release_report.json。</small></div>
+    <div class="stage"><b>01 构图适配</b><small>3 款右母图 + 左母图：01 精确镜像，02/03 独立重组；输出 master 预览。</small></div>
+    <div class="stage"><b>02/03 分片/中缝</b><small>3 款 × 40 片；每片原色/RGBA/刀线/校样齐全；C1 融合只作用 ±20 mm，外侧逐字节不变。</small></div>
+    <div class="stage"><b>04 补全/资产</b><small>补全 provider：sd15-inpaint；透明层裁剪/羽化/清单/3 条像素硬约束；可接外部 provider（SD15InpaintProvider 真实模型 / 其他授权适配）。</small></div>
+  </div>
+  <p class="note">完整逐片文件、刀线、校样 PDF、两版归档与解包目录位于本地构建产物 <code>work/</code>（不入 Git；运行 <code>python examples/build_demo.py</code> 重新生成）。原始生产/交付脚本见仓库 <code>workflow/reference/</code>。</p>
+</section>
+</div>
+</details>
+
+<footer>Helmet Art Pipeline · 首方代码、合成示例与真实头盔资产采用 <a href="LICENSE">MITNC-1.0（MIT + NO CLAUDE）</a> · source-available，非 OSI 认证开源 · 包含作者授权公开的 02–05 原成品封面/预览；不含 01 款原美术、第三方素材、模型权重、私有 QA 与上游构建脚本<br>由 <code>examples/build_demo.py</code> 离线重建 · 合成示例由 <code>examples/demo_art.py</code> 原创绘制 · 真实头盔资产见 <a href="https://github.com/blyatgu/helmet-art-pipeline/tree/main/helmet_atlas">helmet_atlas/</a></footer>
+</main></body></html>

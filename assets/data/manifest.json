@@ -1,0 +1,509 @@
+{
+  "schema": "helmet-movable-assets/1",
+  "generated": "2026-12-22",
+  "canvas": [
+    2000,
+    1600
+  ],
+  "license_note": "First-party code and synthetic demo assets; see LICENSE and docs/privacy-and-licensing.md.",
+  "designs": [
+    {
+      "id": "01",
+      "slug": "sunrise_ridge",
+      "name": "Sunrise Ridge",
+      "original_file": "original/sunrise_ridge.png",
+      "original_sha256": "86db2ec63705c99c69bc070625e08d5d388e4325906da9b93c0ffc2a103df569",
+      "base": {
+        "file": "base/sunrise_ridge_base.png",
+        "sha256": "e7916493ff87c662146509f27374bffa16b3b941bd8dea7eeea7f15a627f8e6c",
+        "dilate_px": 10,
+        "edit_region_px": 444050,
+        "changed_px": 430558,
+        "element_mask_px_unchanged": 3,
+        "edit_bbox_xyxy": [
+          362,
+          245,
+          1715,
+          1456
+        ]
+      },
+      "mask_files": {
+        "01-01": "masks/01/01-01_mask.png",
+        "01-02": "masks/01/01-02_mask.png",
+        "01-03": "masks/01/01-03_mask.png"
+      },
+      "layer_order": [
+        "Morning Sun",
+        "Hot-air Balloon",
+        "Retro Camper Van"
+      ],
+      "layers": [
+        {
+          "id": "01-01",
+          "index": 1,
+          "title": "Morning Sun",
+          "z": 0,
+          "file": "layers/01/01-01.png",
+          "size_px": [
+            530,
+            530
+          ],
+          "crop_xyxy": [
+            1175,
+            255,
+            1705,
+            785
+          ],
+          "center_px": [
+            1440.0,
+            520.0
+          ],
+          "center_norm": [
+            0.72,
+            0.325
+          ],
+          "bbox_xyxy": [
+            1175,
+            255,
+            1705,
+            785
+          ],
+          "mask_area_px": 161122,
+          "default": {
+            "x": 0.72,
+            "y": 0.325,
+            "scale": 1.0,
+            "rot": 0.0,
+            "visible": true
+          }
+        },
+        {
+          "id": "01-02",
+          "index": 2,
+          "title": "Hot-air Balloon",
+          "z": 1,
+          "file": "layers/01/01-02.png",
+          "size_px": [
+            296,
+            535
+          ],
+          "crop_xyxy": [
+            372,
+            293,
+            668,
+            828
+          ],
+          "center_px": [
+            520.0,
+            560.5
+          ],
+          "center_norm": [
+            0.26,
+            0.3503125
+          ],
+          "bbox_xyxy": [
+            372,
+            293,
+            668,
+            828
+          ],
+          "mask_area_px": 93859,
+          "default": {
+            "x": 0.26,
+            "y": 0.3503125,
+            "scale": 1.0,
+            "rot": 0.0,
+            "visible": true
+          }
+        },
+        {
+          "id": "01-03",
+          "index": 3,
+          "title": "Retro Camper Van",
+          "z": 2,
+          "file": "layers/01/01-03.png",
+          "size_px": [
+            476,
+            354
+          ],
+          "crop_xyxy": [
+            924,
+            1092,
+            1400,
+            1446
+          ],
+          "center_px": [
+            1162.0,
+            1269.0
+          ],
+          "center_norm": [
+            0.581,
+            0.793125
+          ],
+          "bbox_xyxy": [
+            924,
+            1092,
+            1400,
+            1446
+          ],
+          "mask_area_px": 120416,
+          "default": {
+            "x": 0.581,
+            "y": 0.793125,
+            "scale": 1.0,
+            "rot": 0.0,
+            "visible": true
+          }
+        }
+      ],
+      "notes": "Neutral procedural demo; base derived by running sd15-inpaint on the original with element masks; not an independent background render.",
+      "title_zh": "晨曦山脊",
+      "tagline": "A warm retro sunrise over layered mountains, a striped balloon and a camper van.",
+      "palette": {
+        "ink": "#1b2a3d",
+        "sky_top": "#1d2d54",
+        "sky_mid": "#754b78",
+        "sky_low": "#f17d68",
+        "sky_glow": "#ffd18c",
+        "sun": "#ffe6a0",
+        "coral": "#d95d48",
+        "cream": "#f6e6c4",
+        "teal": "#207873",
+        "plum": "#5a3f69",
+        "olive": "#34483f",
+        "gold": "#e6b15f"
+      }
+    },
+    {
+      "id": "02",
+      "slug": "moon_harbor",
+      "name": "Moon Harbor",
+      "original_file": "original/moon_harbor.png",
+      "original_sha256": "8ef2a345204a6e27f061ad337a47ba44f9bfaf4a29a2ac9f1e3b68ebf2693c10",
+      "base": {
+        "file": "base/moon_harbor_base.png",
+        "sha256": "ad6ae9779f03e899980eb15b5cc515f3d9d5bc97cf38688efb4ddc9b2e5e3358",
+        "dilate_px": 10,
+        "edit_region_px": 408516,
+        "changed_px": 395375,
+        "element_mask_px_unchanged": 0,
+        "edit_bbox_xyxy": [
+          82,
+          107,
+          1708,
+          1278
+        ]
+      },
+      "mask_files": {
+        "02-01": "masks/02/02-01_mask.png",
+        "02-02": "masks/02/02-02_mask.png",
+        "02-03": "masks/02/02-03_mask.png"
+      },
+      "layer_order": [
+        "Full Moon",
+        "Cliff Lighthouse",
+        "Red Sailboat"
+      ],
+      "layers": [
+        {
+          "id": "02-01",
+          "index": 1,
+          "title": "Full Moon",
+          "z": 0,
+          "file": "layers/02/02-01.png",
+          "size_px": [
+            496,
+            496
+          ],
+          "crop_xyxy": [
+            1202,
+            117,
+            1698,
+            613
+          ],
+          "center_px": [
+            1450.0,
+            365.0
+          ],
+          "center_norm": [
+            0.725,
+            0.228125
+          ],
+          "bbox_xyxy": [
+            1202,
+            117,
+            1698,
+            613
+          ],
+          "mask_area_px": 191489,
+          "default": {
+            "x": 0.725,
+            "y": 0.228125,
+            "scale": 1.0,
+            "rot": 0.0,
+            "visible": true
+          }
+        },
+        {
+          "id": "02-02",
+          "index": 2,
+          "title": "Cliff Lighthouse",
+          "z": 1,
+          "file": "layers/02/02-02.png",
+          "size_px": [
+            851,
+            460
+          ],
+          "crop_xyxy": [
+            92,
+            555,
+            943,
+            1015
+          ],
+          "center_px": [
+            517.5,
+            785.0
+          ],
+          "center_norm": [
+            0.25875,
+            0.490625
+          ],
+          "bbox_xyxy": [
+            92,
+            555,
+            943,
+            1015
+          ],
+          "mask_area_px": 71842,
+          "default": {
+            "x": 0.25875,
+            "y": 0.490625,
+            "scale": 1.0,
+            "rot": 0.0,
+            "visible": true
+          }
+        },
+        {
+          "id": "02-03",
+          "index": 3,
+          "title": "Red Sailboat",
+          "z": 2,
+          "file": "layers/02/02-03.png",
+          "size_px": [
+            466,
+            406
+          ],
+          "crop_xyxy": [
+            992,
+            862,
+            1458,
+            1268
+          ],
+          "center_px": [
+            1225.0,
+            1065.0
+          ],
+          "center_norm": [
+            0.6125,
+            0.665625
+          ],
+          "bbox_xyxy": [
+            992,
+            862,
+            1458,
+            1268
+          ],
+          "mask_area_px": 68083,
+          "default": {
+            "x": 0.6125,
+            "y": 0.665625,
+            "scale": 1.0,
+            "rot": 0.0,
+            "visible": true
+          }
+        }
+      ],
+      "notes": "Neutral procedural demo; base derived by running sd15-inpaint on the original with element masks; not an independent background render.",
+      "title_zh": "月夜港湾",
+      "tagline": "An indigo bay with a cratered moon, a beacon lighthouse and a small red sailboat.",
+      "palette": {
+        "ink": "#071726",
+        "sky_top": "#06152f",
+        "sky_mid": "#12345a",
+        "sky_low": "#356978",
+        "teal": "#2b7a82",
+        "foam": "#9ed4cb",
+        "moon": "#f8e9ba",
+        "coral": "#cf574a",
+        "cream": "#f4e8cd",
+        "navy": "#0b2d49"
+      }
+    },
+    {
+      "id": "03",
+      "slug": "aurora_lake",
+      "name": "Aurora Lake",
+      "original_file": "original/aurora_lake.png",
+      "original_sha256": "f0cb7dd042d6417489952be7b565b13257f1346cf8547220288d6f8bfc16add9",
+      "base": {
+        "file": "base/aurora_lake_base.png",
+        "sha256": "9a23be4df79c6ca10e96a5c01b30f28da9781d88555f86110143dd7b8cb6b0d4",
+        "dilate_px": 10,
+        "edit_region_px": 595256,
+        "changed_px": 577654,
+        "element_mask_px_unchanged": 2,
+        "edit_bbox_xyxy": [
+          318,
+          246,
+          1833,
+          1500
+        ]
+      },
+      "mask_files": {
+        "03-01": "masks/03/03-01_mask.png",
+        "03-02": "masks/03/03-02_mask.png",
+        "03-03": "masks/03/03-03_mask.png"
+      },
+      "layer_order": [
+        "Aurora Curtains",
+        "Warm Log Cabin",
+        "Red Canoe"
+      ],
+      "layers": [
+        {
+          "id": "03-01",
+          "index": 1,
+          "title": "Aurora Curtains",
+          "z": 0,
+          "file": "layers/03/03-01.png",
+          "size_px": [
+            1495,
+            435
+          ],
+          "crop_xyxy": [
+            328,
+            256,
+            1823,
+            691
+          ],
+          "center_px": [
+            1075.5,
+            473.5
+          ],
+          "center_norm": [
+            0.53775,
+            0.2959375
+          ],
+          "bbox_xyxy": [
+            328,
+            256,
+            1823,
+            691
+          ],
+          "mask_area_px": 298170,
+          "default": {
+            "x": 0.53775,
+            "y": 0.2959375,
+            "scale": 1.0,
+            "rot": 0.0,
+            "visible": true
+          }
+        },
+        {
+          "id": "03-02",
+          "index": 2,
+          "title": "Warm Log Cabin",
+          "z": 1,
+          "file": "layers/03/03-02.png",
+          "size_px": [
+            440,
+            567
+          ],
+          "crop_xyxy": [
+            1253,
+            672,
+            1693,
+            1239
+          ],
+          "center_px": [
+            1473.0,
+            955.5
+          ],
+          "center_norm": [
+            0.7365,
+            0.5971875
+          ],
+          "bbox_xyxy": [
+            1253,
+            672,
+            1693,
+            1239
+          ],
+          "mask_area_px": 115527,
+          "default": {
+            "x": 0.7365,
+            "y": 0.5971875,
+            "scale": 1.0,
+            "rot": 0.0,
+            "visible": true
+          }
+        },
+        {
+          "id": "03-03",
+          "index": 3,
+          "title": "Red Canoe",
+          "z": 2,
+          "file": "layers/03/03-03.png",
+          "size_px": [
+            630,
+            151
+          ],
+          "crop_xyxy": [
+            585,
+            1339,
+            1215,
+            1490
+          ],
+          "center_px": [
+            900.0,
+            1414.5
+          ],
+          "center_norm": [
+            0.45,
+            0.8840625
+          ],
+          "bbox_xyxy": [
+            585,
+            1339,
+            1215,
+            1490
+          ],
+          "mask_area_px": 55217,
+          "default": {
+            "x": 0.45,
+            "y": 0.8840625,
+            "scale": 1.0,
+            "rot": 0.0,
+            "visible": true
+          }
+        }
+      ],
+      "notes": "Neutral procedural demo; base derived by running sd15-inpaint on the original with element masks; not an independent background render.",
+      "title_zh": "极光湖畔",
+      "tagline": "Green-violet aurora ribbons over a mountain lake, with a snow-capped cabin and red canoe.",
+      "palette": {
+        "ink": "#061a25",
+        "sky_top": "#061a2f",
+        "sky_mid": "#0e3d50",
+        "sky_low": "#317f7a",
+        "aurora": "#61e3b0",
+        "aurora_light": "#b9f5c0",
+        "violet": "#7a69c7",
+        "snow": "#d7ebe2",
+        "lake": "#0c3d50",
+        "warm": "#ffd27a",
+        "wood": "#8a5038"
+      }
+    }
+  ]
+}

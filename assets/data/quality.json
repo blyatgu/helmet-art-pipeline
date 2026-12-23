@@ -1,0 +1,226 @@
+{
+  "schema": "helmet-movable-quality/1",
+  "generated": "2026-12-22",
+  "constraints": {
+    "local_edit_only": "completed base equals original outside dilate(union(masks), dilate_px)",
+    "layer_source": "layer RGB is copied from original pixels; no element pixels are repainted",
+    "element_alpha": "a = smoothstep(clip((dist(mask)-0.5)/1.5, 0, 1)); 0 outside mask",
+    "reconstruction": "default-position composite must preserve base outside the mask union and original in fully opaque areas",
+    "image_size": [
+      2000,
+      1600
+    ]
+  },
+  "designs": {
+    "01": {
+      "name": "Sunrise Ridge",
+      "slug": "sunrise_ridge",
+      "dilate_px": 10,
+      "union_px": 375397,
+      "edit_region_px": 444050,
+      "changed_px_total": 430558,
+      "changed_outside_edit_px": 0,
+      "element_mask_px_unchanged": 3,
+      "element_masks": {
+        "Morning Sun": {
+          "area_px": 161122,
+          "coverage_pct": 5.035,
+          "bbox_xyxy": [
+            1175,
+            255,
+            1705,
+            785
+          ]
+        },
+        "Hot-air Balloon": {
+          "area_px": 93859,
+          "coverage_pct": 2.933,
+          "bbox_xyxy": [
+            372,
+            293,
+            668,
+            828
+          ]
+        },
+        "Retro Camper Van": {
+          "area_px": 120416,
+          "coverage_pct": 3.763,
+          "bbox_xyxy": [
+            924,
+            1092,
+            1400,
+            1446
+          ]
+        }
+      },
+      "reconstruction_at_default": {
+        "mae_rgb_all": 0.2404,
+        "rmse_rgb_all": 4.5077,
+        "psnr_db_all": 35.05,
+        "mae_rgb_inside_union": 0.7118,
+        "psnr_db_inside_union": 31.75,
+        "max_abs_diff": 228,
+        "pixels_diff_gt10": 13384,
+        "pixels_diff_gt20": 10626,
+        "outside_union_vs_base_changed": 0,
+        "opaque_px": 361099,
+        "opaque_px_changed_vs_orig": 0,
+        "note": "At default layout the mask exterior equals the base; opaque layer pixels equal the original. Differences are limited to the 1-2 px feather edge and the locally completed backdrop ring."
+      },
+      "layer_sizes": {
+        "Morning Sun": [
+          530,
+          530
+        ],
+        "Hot-air Balloon": [
+          296,
+          535
+        ],
+        "Retro Camper Van": [
+          476,
+          354
+        ]
+      }
+    },
+    "02": {
+      "name": "Moon Harbor",
+      "slug": "moon_harbor",
+      "dilate_px": 10,
+      "union_px": 331414,
+      "edit_region_px": 408516,
+      "changed_px_total": 395375,
+      "changed_outside_edit_px": 0,
+      "element_mask_px_unchanged": 0,
+      "element_masks": {
+        "Full Moon": {
+          "area_px": 191489,
+          "coverage_pct": 5.984,
+          "bbox_xyxy": [
+            1202,
+            117,
+            1698,
+            613
+          ]
+        },
+        "Cliff Lighthouse": {
+          "area_px": 71842,
+          "coverage_pct": 2.245,
+          "bbox_xyxy": [
+            92,
+            555,
+            943,
+            1015
+          ]
+        },
+        "Red Sailboat": {
+          "area_px": 68083,
+          "coverage_pct": 2.128,
+          "bbox_xyxy": [
+            992,
+            862,
+            1458,
+            1268
+          ]
+        }
+      },
+      "reconstruction_at_default": {
+        "mae_rgb_all": 0.1559,
+        "rmse_rgb_all": 2.6237,
+        "psnr_db_all": 39.75,
+        "mae_rgb_inside_union": 0.6755,
+        "psnr_db_inside_union": 32.65,
+        "max_abs_diff": 238,
+        "pixels_diff_gt10": 10130,
+        "pixels_diff_gt20": 6066,
+        "outside_union_vs_base_changed": 0,
+        "opaque_px": 315401,
+        "opaque_px_changed_vs_orig": 0,
+        "note": "At default layout the mask exterior equals the base; opaque layer pixels equal the original. Differences are limited to the 1-2 px feather edge and the locally completed backdrop ring."
+      },
+      "layer_sizes": {
+        "Full Moon": [
+          496,
+          496
+        ],
+        "Cliff Lighthouse": [
+          851,
+          460
+        ],
+        "Red Sailboat": [
+          466,
+          406
+        ]
+      }
+    },
+    "03": {
+      "name": "Aurora Lake",
+      "slug": "aurora_lake",
+      "dilate_px": 10,
+      "union_px": 468914,
+      "edit_region_px": 595256,
+      "changed_px_total": 577654,
+      "changed_outside_edit_px": 0,
+      "element_mask_px_unchanged": 2,
+      "element_masks": {
+        "Aurora Curtains": {
+          "area_px": 298170,
+          "coverage_pct": 9.318,
+          "bbox_xyxy": [
+            328,
+            256,
+            1823,
+            691
+          ]
+        },
+        "Warm Log Cabin": {
+          "area_px": 115527,
+          "coverage_pct": 3.61,
+          "bbox_xyxy": [
+            1253,
+            672,
+            1693,
+            1239
+          ]
+        },
+        "Red Canoe": {
+          "area_px": 55217,
+          "coverage_pct": 1.726,
+          "bbox_xyxy": [
+            585,
+            1339,
+            1215,
+            1490
+          ]
+        }
+      },
+      "reconstruction_at_default": {
+        "mae_rgb_all": 0.3957,
+        "rmse_rgb_all": 4.7019,
+        "psnr_db_all": 34.69,
+        "mae_rgb_inside_union": 1.1841,
+        "psnr_db_inside_union": 30.16,
+        "max_abs_diff": 239,
+        "pixels_diff_gt10": 27200,
+        "pixels_diff_gt20": 19098,
+        "outside_union_vs_base_changed": 0,
+        "opaque_px": 438787,
+        "opaque_px_changed_vs_orig": 0,
+        "note": "At default layout the mask exterior equals the base; opaque layer pixels equal the original. Differences are limited to the 1-2 px feather edge and the locally completed backdrop ring."
+      },
+      "layer_sizes": {
+        "Aurora Curtains": [
+          1495,
+          435
+        ],
+        "Warm Log Cabin": [
+          440,
+          567
+        ],
+        "Red Canoe": [
+          630,
+          151
+        ]
+      }
+    }
+  }
+}

@@ -50,7 +50,7 @@ The short version:
 
 1. The shell is split into 40 sticker panels in Blender and unfolded to flat boards.
 2. Each panel's unfolded outline, bleed and safety line are saved into `atlas_specs.json`, masks and guide SVGs.
-3. Prepare left/right masters (four 2000×1600 PNGs per design: `hr1`, `hl1`, `vr1`, `vl1`, for designs 01–05).
+3. Prepare left/right masters (all 2000×1600 PNGs): **designs 02–05 have independent sides and need four files each — `hr{N}.png`, `hl{N}.png`, `vr{N}.png`, `vl{N}.png`**; **design 01 is mirrored and normally needs only `hr1.png` and `vr1.png`** — the script mirrors the left side automatically (supply `hl1.png`/`vl1.png` only if you want to override it).
 4. Run the original export script `workflow/reference/atlas/出图_非对称.py`. It frames each panel on the real curved surface, blends within 20 mm of the centre seam, clips with the real masks, and writes transparent panels, SVG/DXF cutlines, proof PDFs and assembly previews.
 
 **Cut a neutral test artwork on the real helmet geometry:**
@@ -135,9 +135,15 @@ python examples/build_demo.py --inpaint harmonic
 # (tested with Python 3.10 + torch 2.1.0+cu118, diffusers 0.30.3):
 python -m pip install -r requirements-sd.txt
 $env:HELMET_SD_MODEL = '<your local diffusers SD1.5-Inpainting directory>'
-python examples/build_demo.py --inpaint sd --sd-model "$env:HELMET_SD_MODEL"   # default --sd-device cuda; add --sd-device cpu for CPU
+# writes examples/out/demo_sd; does not overwrite the committed examples/demo or docs/assets previews
+python examples/build_demo.py --inpaint sd --sd-model "$env:HELMET_SD_MODEL" --out examples/out/demo_sd   # default --sd-device cuda; add --sd-device cpu for CPU
+# Note: real-SD mode without --out writes back to examples/demo (and syncs docs/assets previews); keep --out above for a trial run.
 
 # 3) Full test suite — 117 tests: 116 pass, 1 skipped by default (real-SD opt-in); about 6–6.5 min
+# Browser UI tests (16) need Playwright + local Chrome/Chromium (set CHROME_PATH if non-default)
+# Without them those tests are skipped (100 pass / 17 skip) and you will not reproduce the full result below
+python -m pip install -r requirements-dev.txt
+# $env:CHROME_PATH = "$env:ProgramFiles\Google\Chrome\Application\chrome.exe"   # if Chrome/Chromium is not found automatically
 python -m unittest discover -s tests -v
 ```
 

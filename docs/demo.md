@@ -48,7 +48,8 @@ python examples/build_demo.py --inpaint harmonic
 ```powershell
 python -m pip install -r requirements-sd.txt     # 含 requirements.txt + torch 2.1.0+cu118 / diffusers 0.30.3 / transformers / accelerate 等
 $env:HELMET_SD_MODEL = '<你的本地 diffusers SD1.5-Inpainting 目录>'
-python examples/build_demo.py --inpaint sd --sd-model "$env:HELMET_SD_MODEL"   # 默认 cuda；没有 GPU 可加 --sd-device cpu（很慢）
+python examples/build_demo.py --inpaint sd --sd-model "$env:HELMET_SD_MODEL" --out examples/out/demo_sd   # 默认 cuda；没有 GPU 可加 --sd-device cpu（很慢）
+# 想更新仓库自带的 examples/demo（会同步覆盖 docs/assets 预览）才省略 --out；只试跑请保留 --out
 ```
 
 `requirements-sd.txt` 记录的是本机实测组合（Python 3.10、torch 2.1.0+cu118、diffusers 0.30.3、transformers 4.45.0、accelerate 1.13.0、safetensors 0.7.0、huggingface_hub 0.25.2、numpy 1.26.4）；较新的兼容版本也可能工作。本机约 65–70 秒。当前产物：工作台 3,329,519 字节，viewer 490,350 字节。
@@ -66,8 +67,9 @@ python examples/build_demo.py --inpaint sd --sd-model "$env:HELMET_SD_MODEL"   #
 ## 重建和测试
 
 ```powershell
-# 重建示例（真实 SD；需要本地权重）
-python examples/build_demo.py --inpaint sd --sd-model "$env:HELMET_SD_MODEL"
+# 试跑真实 SD 重建（需要本地权重；写到独立目录，不覆盖已提交的 examples/demo）
+python examples/build_demo.py --inpaint sd --sd-model "$env:HELMET_SD_MODEL" --out examples/out/demo_sd
+# 维护者要更新仓库自带的 examples/demo 时，才省略 --out 或显式写 --out examples/demo（会同步 docs/assets 预览）
 
 # 无权重回退，写到独立目录
 python examples/build_demo.py --inpaint harmonic

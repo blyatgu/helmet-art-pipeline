@@ -51,7 +51,7 @@
 
 1. 在 Blender 里把外壳拆成 40 个贴片面，展开成平面。
 2. 把每片的展开轮廓、出血、安全线保存成 `atlas_specs.json` 和蒙版/辅助线。
-3. 准备左右母图（每款 4 张 2000×1600 PNG：`hr1/hl1/vr1/vl1.png`，放大到 01–05）。
+3. 准备左右母图（均为 2000×1600 PNG）：**02–05 左右独立，每款需要 `hr{N}.png`、`hl{N}.png`、`vr{N}.png`、`vl{N}.png` 四张**；**01 是镜像款，通常只需 `hr1.png` 和 `vr1.png` 两张**，脚本会自动水平翻转出左侧（想自己指定左侧时再补 `hl1.png`/`vl1.png`）。
 4. 运行原来的出图脚本 `workflow/reference/atlas/出图_非对称.py`：它按真实曲面为每片取景、在 20 mm 中缝内做过渡、套真实蒙版裁切，再输出透明片、刀线 SVG/DXF、试贴 PDF 和装配预览。
 
 **先跑一次中性测试图（不用准备素材）**：
@@ -135,9 +135,15 @@ python examples/build_demo.py --inpaint harmonic
 # requirements.txt 不含 torch/diffusers；先装可选运行时（本机实测 Python 3.10 + torch 2.1.0+cu118、diffusers 0.30.3）
 python -m pip install -r requirements-sd.txt
 $env:HELMET_SD_MODEL = '<本地 diffusers SD1.5-Inpainting 目录>'
-python examples/build_demo.py --inpaint sd --sd-model "$env:HELMET_SD_MODEL"   # 默认 --sd-device cuda；CPU 加 --sd-device cpu
+# 输出到 examples/out/demo_sd：不覆盖已提交的 examples/demo 与 docs/assets 配图
+python examples/build_demo.py --inpaint sd --sd-model "$env:HELMET_SD_MODEL" --out examples/out/demo_sd   # 默认 --sd-device cuda；CPU 加 --sd-device cpu
+# 注意：真实 SD 模式不传 --out 时默认写回 examples/demo（并同步 docs/assets 预览）；只想试跑请保留上面的 --out
 
 # 3) 全量测试（117 项：116 通过，1 项默认跳过（需真实 SD 权重）；约 6–6.5 分钟）
+# 浏览器 UI 测试 16 项需要 Playwright + 本机 Chrome/Chromium（不在默认位置时用 CHROME_PATH 指定）
+# 没装这些会被跳过（变成 100 通过 / 17 跳过），跑不出下面的全量结果
+python -m pip install -r requirements-dev.txt
+# $env:CHROME_PATH = "$env:ProgramFiles\Google\Chrome\Application\chrome.exe"   # 如果自动找不到 Chrome/Chromium
 python -m unittest discover -s tests -v
 ```
 

@@ -60,7 +60,7 @@
 
 - 在仓库根目录解压：`7z x helmet_atlas/model/helmet_shell85_assembly_unfold.blend.7z -o<目录>`。也可以到 [Release v1.1.0](https://github.com/blyatgu/helmet-art-pipeline/releases/tag/v1.1.0) 直接下载未压缩的 `.blend`。
 - 用 Blender 5.2.2 LTS 打开。六个场景分别是：成品装配、贴片与禁贴区、主壳单独、帽檐自由姿态、主壳平铺、帽檐平铺。
-- 工程里的 40 张贴图只是相对路径 `//贴图/<片号>.png` 的外部引用，**没有打包原画**。只看几何、刀线和场景可以直接打开；要显示图案，把同名 PNG 放到 `.blend` 旁边的 `贴图/` 文件夹，或运行内嵌的 `刷新全部贴图.py`。01 款原贴图不公开；02–05 原成品已授权公开在 [`../original_results/`](../original_results/README.md)。这里公开的工程本身不打包原画，可以用自己画的图或模板生成当前演示。
+- 工程里的 40 张贴图只是相对路径 `//贴图/<片号>.png` 的外部引用，**没有打包原画**。只看几何、刀线和场景可以直接打开。要显示图案，需要先把 40 张 PNG 放进 `.blend` 旁边的 `贴图/` 文件夹，再在 Blender 里运行内嵌的 `刷新全部贴图.py`；这个脚本只重新读取已有引用，**不会生成或下载 PNG**。基线贴图可以从路线 A 的产物里取：在仓库根目录运行 `python examples/helmet_cut_demo.py --designs 1 --out examples/out/helmet_cut_demo`，把 `examples/out/helmet_cut_demo\run\review\artwork_series\deliveries\01_design_01\主壳\原色分片\*.png` 和 `帽檐\原色分片\*.png` 复制到 `贴图/`；也可以从 [`../original_results/`](../original_results/README.md) 的 02–05 成品包取 `主壳/原色分片` 与 `帽檐/原色分片`（01 原贴图不公开）。
 - 原工程里的脚本已导出到 `blender_scripts/`：`从平铺网格导出刀线.py` 从平铺网格的真实边界重新提取 SVG 刀线；`刷新全部贴图.py` 重新读取磁盘贴图；`直接导出平面图.py` 调用原工程 `工具/export.py` 重出整套平面图（原 `工具/`、换图 `.cmd` 未公开，详情见 [`blender_scripts/README.md`](blender_scripts/README.md)）。
 
 ## 自己试一次
@@ -91,7 +91,7 @@ python examples/helmet_cut_demo.py --art-dir 'my-art\design_01' --designs 1 --ou
 python examples/helmet_cut_demo.py --art-dir 'my-art' --designs 1 2 3 4 5 --out examples/out/my_art
 ```
 
-输出格式与中性测试图相同；`helmet_cut_demo_report.json` 会记下母图来源。也可以手动搭工作区后直接运行原 `出图_非对称.py`（一次固定五款，需要 20 张母图），具体命令见 [流程文档第 6 节](docs/切割流程_从模型到头盔形状贴纸.md#6-换成自己的图)。参考的 Tkinter 换图/出图 GUI 源码已公开在 [`workflow/reference/atlas/studio.py`](../workflow/reference/atlas/studio.py)（单片与多片换图、撤销/备份、出图调用等），但原 `.cmd` 启动包装、预置工作区/原贴图与旧预览未随仓库发布；该参考 GUI 只做过导入/构造 smoke，交互面板未自动化。`docs/先读我_换图与打样.md`、`docs/多片连图_使用说明.md` 只作历史资料，不能照抄 `.cmd` 操作。
+输出格式与中性测试图相同；`helmet_cut_demo_report.json` 会记下母图来源。也可以手动搭工作区后直接运行原 `出图_非对称.py`（一次固定五款，需要 20 张母图），具体命令见 [流程文档第 6 节](docs/切割流程_从模型到头盔形状贴纸.md#6-换成自己的图)。想用图形界面换图/出图，可看参考的 Tkinter GUI 源码 [`workflow/reference/atlas/studio.py`](../workflow/reference/atlas/studio.py)（单片与多片换图、撤销/备份、出图调用）；旧版 `.cmd` 启动方式、预置工作区和历史说明见 [`docs/先读我_换图与打样.md`](docs/先读我_换图与打样.md)、[`docs/多片连图_使用说明.md`](docs/多片连图_使用说明.md)。
 
 ## 打印和贴之前
 

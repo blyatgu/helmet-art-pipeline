@@ -343,6 +343,32 @@ class CheckedInDemoTests(unittest.TestCase):
         self.assertIn("7z x helmet_atlas/model/helmet_shell85_assembly_unfold.blend.7z", helmet_readme)
         self.assertNotIn("7z x model/", helmet_readme)
         self.assertIn("仓库根目录", (ROOT / "helmet_atlas/docs/切割流程_从模型到头盔形状贴纸.md").read_text(encoding="utf-8"))
+        # README onboarding accuracy: per-design master rules (01 needs only hr1/vr1 and is
+        # mirrored; 02-05 need four files), browser test prerequisites, and a non-destructive
+        # SD rebuild output directory.
+        zh_readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        en_readme = (ROOT / "README.en.md").read_text(encoding="utf-8")
+        for readme in (zh_readme, en_readme):
+            self.assertIn("--out examples/out/demo_sd", readme)
+            self.assertIn("python -m pip install -r requirements-dev.txt", readme)
+            self.assertIn("CHROME_PATH", readme)
+            self.assertIn("16", readme)
+            self.assertNotIn('python examples/build_demo.py --inpaint sd --sd-model "$env:HELMET_SD_MODEL"   #', readme)
+        self.assertIn("01 是镜像款", zh_readme)
+        self.assertIn("02–05 左右独立", zh_readme)
+        self.assertNotIn("每款 4 张 2000×1600", zh_readme)
+        self.assertNotIn("放大到 01–05", zh_readme)
+        self.assertIn("design 01 is mirrored", en_readme)
+        self.assertIn("designs 02–05 have independent sides", en_readme)
+        self.assertNotIn("four 2000×1600 PNGs per design", en_readme)
+        self.assertIn("--out examples/out/demo_sd", (ROOT / "docs/demo.md").read_text(encoding="utf-8"))
+        # helmet_atlas/README: plain exchange steps, reference GUI entry only; texture
+        # refresh reloads existing images (does not generate/download) and says where baselines come from.
+        self.assertIn("不会生成或下载 PNG", helmet_readme)
+        self.assertIn("原色分片", helmet_readme)
+        self.assertIn("刷新全部贴图.py", helmet_readme)
+        for audit_word in ("smoke", "不能照抄", "只作历史资料", "导入/构造"):
+            self.assertNotIn(audit_word, helmet_readme)
 
     def test_docs_preview_images_match_current_demo_previews(self) -> None:
         pairs = [

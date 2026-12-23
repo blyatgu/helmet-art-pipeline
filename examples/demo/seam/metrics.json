@@ -1,0 +1,21 @@
+{
+  "band_mm": 20.0,
+  "texture_width_mm": 40.0,
+  "size_px": [
+    560,
+    448
+  ],
+  "changed": true,
+  "seam_abs_diff_before": {
+    "mean": 65.665,
+    "max": 117
+  },
+  "seam_abs_diff_after": {
+    "mean": 0.0,
+    "max": 0
+  },
+  "right_pixels_changed_outside_band": 0,
+  "left_pixels_changed_outside_band": 0,
+  "weight_at_seam": 0.5,
+  "weight_at_band_edge": 0.0
+}

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>可动要素工作台 · Helmet Art Pipeline</title>
+<style>
+/*__APP_CSS__*/
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="mark" aria-hidden="true">动</div>
+    <div>
+      <h1>可动要素工作台</h1>
+      <p>透明背景独立图层 · 拖动 / 缩放 / 旋转 / 显隐 / 导出 · 全部在本机浏览器完成</p>
+    </div>
+  </div>
+  <div class="topActions">
+    <span class="demoNote" id="demoNote" hidden>合成示例 · 程序化绘制</span>
+    <button type="button" class="btn primary" id="btnViewer" title="带着当前方案回到三维查看器" hidden>在三维查看器中查看此款 ↗</button>
+    <button type="button" class="btn ghost" id="btnHelp">使用说明</button>
+  </div>
+</header>
+
+<nav class="designTabs" id="designTabs" aria-label="选择方案"></nav>
+
+<main class="layout">
+  <section class="stagePanel" aria-label="可动要素画布">
+    <div class="stageBar">
+      <div class="toolGroup">
+        <button type="button" class="btn small" id="btnToggleAll">隐藏全部元素</button>
+        <button type="button" class="btn small" id="btnResetDesign">重置此方案</button>
+        <button type="button" class="btn small toggle" id="btnCompare" aria-pressed="false">原图对照</button>
+      </div>
+      <div class="stageHint">拖动元素自由移动 · 选中后可在右侧微调 · 滚轮不缩放页面</div>
+    </div>
+    <div class="canvasWrap" id="canvasWrap">
+      <canvas id="stage" width="2000" height="1600" aria-label="可动要素画布：拖动透明图层调整构图"></canvas>
+      <div class="badge" id="badge">正在载入…</div>
+      <div class="origBadge" id="origBadge" hidden>原图对照 · 再次点击按钮返回</div>
+    </div>
+    <div class="stageFoot">
+      <span id="canvasFoot">图层保持原始分辨率 · 底图只在被元素遮挡的局部编辑区补全</span>
+      <span id="status" role="status" aria-live="polite">正在载入素材…</span>
+    </div>
+  </section>
+
+  <aside class="panel">
+    <div class="card">
+      <div class="cardHead"><h2>图层</h2><small id="layerCount">3 个</small></div>
+      <div class="layerList" id="layerList"></div>
+      <p class="hint">点击眼睛显示/隐藏；点击图层行选中；在画布上直接拖动可见元素。列表按叠放顺序由上到下显示，上方图层盖住下方。</p>
+    </div>
+
+    <div class="card">
+      <div class="cardHead"><h2>所选元素</h2><small id="selMeta">—</small></div>
+      <div class="controlRow">
+        <label for="scaleRange">缩放</label>
+        <input id="scaleRange" type="range" min="0.25" max="3" step="0.01" value="1" aria-label="所选元素缩放">
+        <output id="scaleOut" for="scaleRange">100%</output>
+      </div>
+      <div class="controlRow">
+        <label for="rotRange">旋转</label>
+        <input id="rotRange" type="range" min="-180" max="180" step="1" value="0" aria-label="所选元素旋转角度">
+        <output id="rotOut" for="rotRange">0°</output>
+      </div>
+      <div class="btnRow">
+        <button type="button" class="btn small" id="btnRotL" aria-label="逆时针旋转15度">↺ 15°</button>
+        <button type="button" class="btn small" id="btnRotR" aria-label="顺时针旋转15度">↻ 15°</button>
+        <button type="button" class="btn small" id="btnResetSel">位置复原</button>
+      </div>
+      <div class="coords" id="coords">中心坐标：—</div>
+    </div>
+
+    <div class="card">
+      <div class="cardHead"><h2>导出与复用</h2><small>全部在本机生成</small></div>
+      <div class="btnGrid">
+        <button type="button" class="btn primary" id="btnExportPng">导出当前合成 PNG</button>
+        <button type="button" class="btn" id="btnSaveLayout">保存布局 JSON</button>
+        <button type="button" class="btn" id="btnLoadLayout">载入布局 JSON</button>
+        <button type="button" class="btn" id="btnResetAll">重置全部方案</button>
+      </div>
+      <input type="file" id="fileLayout" accept=".json,application/json" hidden>
+      <p class="hint">导出的合成图是当前画布尺寸的预览成图，不回写印刷分片、刀线或三维贴图；可复用的无损底图、透明 PNG、蒙版见输出目录的 <code>base/</code>、<code>layers/</code> 与 <code>masks/</code>。</p>
+    </div>
+  </aside>
+</main>
+
+<dialog id="helpDlg" aria-label="工作台使用说明">
+  <div class="dlgHead"><h2>怎么用这个工作台</h2><button type="button" class="btn small" id="btnHelpClose">关闭</button></div>
+  <ol>
+    <li><b>切换方案：</b>点击顶部标签。若由三维查看器嵌入打开，会自动定位到当前方案。</li>
+    <li><b>检查底图：</b>点“隐藏全部元素”，画布只剩补全底图，可检查被元素遮挡处的背景是否连续；再点“显示全部元素”恢复。</li>
+    <li><b>移动元素：</b>在画布上直接拖动任意可见元素；或先点右侧图层行选中，再用“缩放 / 旋转 / 位置复原”精细调整。拖动只改构图，不改元素本身像素。</li>
+    <li><b>显隐元素：</b>点图层左侧眼睛图标，单独显示/隐藏某一透明图层。</li>
+    <li><b>保存与复用：</b>“保存布局 JSON”记录所有图层的位置、缩放、旋转、显隐与当前方案；“载入布局 JSON”可恢复。“导出当前合成 PNG”输出当前方案的预览图，不包含选中框。</li>
+    <li><b>与三维查看器配合（可选）：</b>宿主项目可配置查看器地址，通过 <code>postMessage</code> 联动方案切换；本示例只包含二维工作台与可复用资产，不包含原项目的三维查看器及其美术素材。</li>
+  </ol>
+  <p class="hint">工作台可构建为单文件自包含 HTML（图像、脚本、样式全部内嵌），单独拷走也能离线打开；也可从 <code>base/</code>、<code>layers/</code>、<code>masks/</code> 取无损文件在 Photoshop / Illustrator 等软件中继续使用。透明图层来自各方案的原始合成图，未重绘元素本体。</p>
+  <p class="hint"><b>许可：</b>首方代码与合成示例按 <b>MITNC-1.0</b>（MIT + NO CLAUDE；source-available，非 OSI 认证开源）提供，仅覆盖首方内容；完整条款见本文件顶部注释与仓库 <code>LICENSE</code>。本页不含原项目美术、产品参考或第三方素材；Anthropic 及其关联方/代表方不属于被许可方。</p>
+</dialog>
+
+<script>
+/*__APP_JS__*/
+</script>
+</body>
+</html>

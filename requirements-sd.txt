@@ -1,0 +1,20 @@
+# Optional runtime for rebuilding the demo with REAL local Stable Diffusion 1.5 Inpainting.
+# NOT needed for the default CPU harmonic rebuild, real helmet cutting, or the test suite.
+#
+# Tested on: Windows 11, Python 3.10, NVIDIA RTX 3080 with CUDA 11.8 driver.
+# `examples/build_demo.py` defaults to --sd-device cuda (float16); pass `--sd-device cpu`
+# only if you have a CPU/another compatible torch build (much slower).
+# Model weights are NOT included: supply an authorized local diffusers-format
+# Stable Diffusion 1.5 Inpainting directory via --sd-model / HELMET_SD_MODEL.
+# Newer compatible torch/diffusers combinations may also work; these are the versions
+# used for the committed demo and the opt-in real-SD test.
+-r requirements.txt
+
+--extra-index-url https://download.pytorch.org/whl/cu118
+torch==2.1.0+cu118
+diffusers==0.30.3
+transformers==4.45.0
+accelerate==1.13.0
+safetensors==0.7.0
+huggingface_hub==0.25.2
+numpy==1.26.4

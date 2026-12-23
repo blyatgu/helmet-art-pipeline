@@ -1,0 +1,285 @@
+:root{
+  --ink:#17343f; --ink-2:#274b56; --accent:#0b7a73; --accent-2:#0e9187; --amber:#cf7a2b;
+  --paper:#f3f0e8; --card:#fffdf8; --line:#d8d3c5; --muted:#607278; --danger:#b4472f;
+  --shadow:0 18px 48px rgba(20,48,58,.14);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;min-height:100vh;
+  font:14px/1.6 "Microsoft YaHei UI","Microsoft YaHei","PingFang SC",system-ui,sans-serif;
+  color:var(--ink);
+  background:
+    radial-gradient(1200px 520px at 78% -8%, rgba(11,122,115,.16), transparent 62%),
+    radial-gradient(900px 460px at 4% 104%, rgba(207,122,43,.13), transparent 60%),
+    var(--paper);
+}
+button{font:inherit;color:inherit}
+code{font-family:"Cascadia Mono",Consolas,Menlo,monospace;font-size:.94em;background:#e9ece6;padding:1px 5px;border-radius:4px;color:#2d4c55}
+.skipLink{position:absolute;left:10px;top:-60px;z-index:200;padding:8px 12px;border-radius:9px;background:#fffdf8;color:var(--accent);font-weight:700;text-decoration:none;box-shadow:var(--shadow)}
+.skipLink:focus{top:10px}
+
+/* ---------- 顶栏 ---------- */
+.top{
+  display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;
+  padding:16px clamp(16px,3vw,38px) 14px;
+  background:linear-gradient(108deg,#112f3a 0%,#16424b 58%,#0c5a56 100%);
+  color:#fff;box-shadow:0 10px 30px rgba(10,34,42,.22);
+}
+.brand{display:flex;align-items:center;gap:14px;min-width:0}
+.brandText{min-width:0}
+.mark{
+  width:46px;height:46px;flex:none;border-radius:13px;display:grid;place-items:center;
+  font-size:21px;font-weight:800;letter-spacing:1px;color:#0f3a40;
+  background:linear-gradient(145deg,#f4cd91,#e4a457 55%,#fbdfb0);box-shadow:inset 0 0 0 1px rgba(255,255,255,.45),0 8px 20px rgba(0,0,0,.2);
+}
+.mark.small{width:34px;height:34px;border-radius:10px;font-size:15px;letter-spacing:0}
+h1{margin:0;font-size:clamp(19px,2.1vw,25px);line-height:1.25;letter-spacing:.5px;overflow-wrap:anywhere}
+.brand p{margin:3px 0 0;color:#b9d8d3;font-size:12.5px;line-height:1.5;overflow-wrap:anywhere}
+.topActions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
+.demoNote{display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;background:#ffe2b3;color:#74430f;font-size:11.5px;font-weight:700;letter-spacing:.2px;border:1px solid #f3c481;white-space:nowrap}
+.btn .arrow{font-size:12px;line-height:1;margin-left:1px}
+
+/* ---------- 方案标签 ---------- */
+.designTabs{
+  display:flex;gap:8px;flex-wrap:wrap;align-items:center;
+  padding:12px clamp(16px,3vw,38px);border-bottom:1px solid var(--line);
+  background:rgba(255,253,248,.78);backdrop-filter:blur(8px);position:sticky;top:0;z-index:20;
+}
+.designTabs .tabLabel{font-size:12px;color:var(--muted);font-weight:700;letter-spacing:1.4px;margin-right:4px}
+.tab{
+  display:inline-flex;align-items:center;gap:8px;cursor:pointer;border:1px solid var(--line);
+  background:#fffdf8;border-radius:999px;padding:7px 14px 7px 9px;transition:.16s ease;white-space:nowrap;
+  max-width:100%;min-width:0;
+}
+.tab .num{
+  width:29px;height:29px;flex:none;border-radius:50%;display:grid;place-items:center;background:#e9ede7;color:#2d5159;
+  font-weight:800;font-size:12.5px;font-variant-numeric:tabular-nums;
+}
+.tab .nm{font-weight:700;font-size:13.5px;max-width:min(220px,42vw);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tab:hover{border-color:#a9c7c1;background:#f7fbf8;transform:translateY(-1px)}
+.tab.active{background:linear-gradient(140deg,#0d5b5b,#0f7c74);border-color:#0d6b66;color:#fff;box-shadow:0 8px 18px rgba(11,122,115,.28)}
+.tab.active .num{background:rgba(255,255,255,.19);color:#fff}
+
+/* ---------- 布局 ---------- */
+.layout{
+  display:grid;grid-template-columns:minmax(0,1fr) 360px;
+  grid-template-areas:"stage side" "license side";gap:12px 18px;align-items:start;
+  padding:16px clamp(14px,2.4vw,32px) 12px;max-width:1520px;margin:0 auto;
+}
+.stagePanel{grid-area:stage;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+.stageBar{
+  display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;
+  padding:9px 12px;background:linear-gradient(180deg,#fbfaf6,#f2f0e9);border-bottom:1px solid var(--line);
+}
+.stageInfo{display:flex;align-items:center;gap:8px;min-width:0;flex-wrap:wrap}
+.liveDot{width:8px;height:8px;border-radius:50%;flex:none;background:#17a096;box-shadow:0 0 0 3px rgba(23,160,150,.16)}
+body[data-mode="2d"] .liveDot{background:var(--amber);box-shadow:0 0 0 3px rgba(207,122,43,.18)}
+.stageInfo strong{font-size:14.5px;line-height:1.35;overflow-wrap:anywhere;max-width:100%}
+.stageSub{font-size:11.5px;color:var(--muted);white-space:nowrap}
+.toolGroup{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.iconBtn{width:30px;padding:5px 0;font-size:15px;font-weight:700;line-height:1.2}
+.zoomOut{min-width:46px;text-align:center;font-size:12px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+
+/* ---------- 舞台 ---------- */
+.viewportWrap{
+  position:relative;overflow:hidden;height:clamp(350px,55vh,640px);
+  background:
+    radial-gradient(58% 48% at 76% 12%, rgba(244,205,145,.20), transparent 72%),
+    radial-gradient(64% 68% at 50% 44%, #356269 0%, #214b55 42%, #12333e 76%, #0b222b 100%);
+  user-select:none;-webkit-user-select:none;
+}
+.stageRings{
+  position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:
+    repeating-radial-gradient(circle at 50% 50%, transparent 0 56px, rgba(244,220,180,.05) 57px 58px),
+    linear-gradient(180deg, rgba(255,255,255,.04), transparent 30%);
+}
+.viewportWrap::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:34%;z-index:1;pointer-events:none;
+  background:linear-gradient(180deg, transparent, rgba(5,18,24,.6));
+}
+#gl{
+  position:absolute;inset:0;z-index:2;width:100%;height:100%;display:block;
+  touch-action:none;cursor:grab;outline:none;user-select:none;-webkit-user-select:none;
+  background:transparent;
+}
+#gl.dragging{cursor:grabbing}
+#gl:focus-visible{outline:3px solid rgba(244,205,145,.92);outline-offset:-5px}
+body[data-mode="2d"] #gl{display:none}
+.shellShadow{
+  position:absolute;left:50%;bottom:8.5%;width:46%;height:8%;z-index:1;transform:translateX(-50%);
+  pointer-events:none;border-radius:50%;
+  background:radial-gradient(50% 50% at 50% 50%, rgba(2,10,14,.72), rgba(2,10,14,.28) 52%, transparent 74%);
+  filter:blur(7px);
+}
+body[data-mode="2d"] .shellShadow{display:none}
+body[data-mode="2d"] .stageRings{opacity:.45}
+.fallbackWrap{
+  position:absolute;left:clamp(12px,2.6vw,26px);right:clamp(12px,2.6vw,26px);
+  top:clamp(12px,2.6vw,26px);bottom:52px;z-index:4;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;
+  pointer-events:none;min-height:0;
+}
+#fallbackImg{
+  display:block;max-width:100%;max-height:100%;width:auto;height:auto;min-height:0;object-fit:contain;
+  border-radius:12px;background:#f6f3eb;padding:8px;
+  box-shadow:0 14px 38px rgba(0,0,0,.42),0 0 0 1px rgba(255,255,255,.12);
+}
+.modeBadge{
+  position:absolute;left:14px;top:13px;z-index:6;display:inline-flex;align-items:center;gap:7px;
+  padding:4px 11px 4px 9px;border-radius:999px;background:rgba(8,26,33,.72);color:#eaf7f3;
+  font-size:11.5px;font-weight:700;letter-spacing:.2px;border:1px solid rgba(255,255,255,.16);
+  backdrop-filter:blur(6px);box-shadow:0 4px 14px rgba(0,0,0,.2);pointer-events:none;
+  max-width:calc(100% - 28px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.modeDot{width:7px;height:7px;flex:none;border-radius:50%;background:#6fe0c8;box-shadow:0 0 0 3px rgba(111,224,200,.18)}
+body[data-mode="2d"] .modeDot{background:#f4cd91;box-shadow:0 0 0 3px rgba(244,205,145,.18)}
+.hintPill{
+  position:absolute;left:50%;bottom:13px;z-index:6;transform:translateX(-50%);
+  padding:4px 12px;border-radius:999px;background:rgba(8,26,33,.66);color:#f7efdf;
+  font-size:11.5px;letter-spacing:.3px;border:1px solid rgba(244,220,180,.22);
+  backdrop-filter:blur(6px);white-space:nowrap;pointer-events:none;max-width:calc(100% - 24px);
+  overflow:hidden;text-overflow:ellipsis;
+}
+body[data-mode="2d"] .hintPill{display:none}
+.fallbackNote{
+  position:absolute;left:50%;bottom:13px;z-index:6;transform:translateX(-50%);
+  max-width:calc(100% - 24px);text-align:center;padding:4px 12px;border-radius:999px;
+  background:rgba(207,122,43,.92);color:#fff;font-size:11.5px;font-weight:600;
+  box-shadow:0 4px 14px rgba(0,0,0,.2);pointer-events:none;overflow-wrap:anywhere;
+}
+.stageFoot{
+  display:flex;align-items:center;justify-content:space-between;gap:6px 14px;flex-wrap:wrap;
+  padding:8px 14px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);background:#fbfaf6;
+}
+.readout{font-variant-numeric:tabular-nums;white-space:nowrap}
+#status{color:var(--accent);font-weight:600;overflow-wrap:anywhere}
+#status.err{color:var(--danger)}
+
+/* ---------- 侧栏 ---------- */
+.panel{grid-area:side;display:flex;flex-direction:column;gap:12px;min-width:0}
+.licenseCard{grid-area:license}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 14px 12px;box-shadow:0 8px 24px rgba(20,48,58,.07);min-width:0}
+.cardHead{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:9px}
+.cardHead h2{margin:0;font-size:15px;letter-spacing:.3px}
+.cardHead small{font-size:11.5px;color:var(--muted);text-align:right}
+.curTitle{font-size:20px;font-weight:800;line-height:1.35;overflow-wrap:anywhere;letter-spacing:.2px}
+.curDesc{font-size:12px;color:var(--muted);line-height:1.65;margin:4px 0 10px;overflow-wrap:anywhere}
+.thumbBox{
+  position:relative;aspect-ratio:2/1;border-radius:11px;border:1px solid var(--line);overflow:hidden;
+  background:linear-gradient(150deg,#eef1eb,#e4eae4);display:grid;place-items:center;margin-bottom:9px;
+}
+#texThumb{width:100%;height:100%;object-fit:cover;display:block}
+.thumbEmpty{font-size:11.5px;color:var(--muted)}
+.metaRow{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:12px;padding:5px 0;border-top:1px dashed #e4dfd2}
+.metaRow span{color:var(--muted);flex:none}
+.metaRow b{font-weight:600;text-align:right;overflow-wrap:anywhere}
+.steps{margin:4px 0 0;padding-left:19px;font-size:12.3px;line-height:1.72;color:#39545c}
+.steps li{margin-bottom:3px;overflow-wrap:anywhere}
+.steps b{color:#0d5f5b}
+.steps code,.hint code,.fine code{white-space:nowrap}
+.hint{font-size:11.5px;line-height:1.75;color:var(--muted);margin:9px 2px 0;overflow-wrap:anywhere}
+.hint b{color:#425e66}
+.fine{font-size:11.5px;line-height:1.75;color:var(--muted);margin:7px 0 0;overflow-wrap:anywhere}
+.fine b{color:#425e66}
+
+/* ---------- 按钮 ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;cursor:pointer;border:1px solid #cfd6cd;
+  background:#fffdf8;color:var(--ink);border-radius:9px;padding:8px 12px;font-size:13px;font-weight:600;
+  transition:.15s ease;white-space:nowrap;line-height:1.25;max-width:100%;
+}
+.btn:hover{background:#eff6f2;border-color:#9fc8bf;transform:translateY(-1px)}
+.btn:active{transform:translateY(0)}
+.btn:focus-visible,.tab:focus-visible{outline:3px solid rgba(11,122,115,.4);outline-offset:2px}
+.top .btn:focus-visible,.overlayBar .btn:focus-visible{outline:3px solid rgba(255,231,190,.88);outline-offset:2px}
+.btn.primary{background:linear-gradient(135deg,#0b746d,#0f8e83);border-color:#0c756e;color:#fff;box-shadow:0 6px 14px rgba(11,122,115,.22)}
+.btn.primary:hover{background:linear-gradient(135deg,#096862,#0c8178);color:#fff}
+.btn.ghost{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.28);color:#f1fbf8}
+.btn.ghost:hover{background:rgba(255,255,255,.18);color:#fff}
+.btn.amber{background:linear-gradient(135deg,#f8d6a2,#e8ab5f);border-color:#ecba78;color:#3a2a12;font-weight:800;box-shadow:0 6px 16px rgba(0,0,0,.24)}
+.btn.amber:hover{background:linear-gradient(135deg,#fbe0b6,#efb670);color:#2e200c}
+.btn.small{padding:6px 10px;font-size:12px;border-radius:8px}
+.btn:disabled{opacity:.48;cursor:not-allowed;transform:none;box-shadow:none}
+.top .btn.primary{box-shadow:0 8px 18px rgba(0,0,0,.22)}
+
+/* ---------- 页脚 ---------- */
+.foot{max-width:1520px;margin:0 auto;padding:4px clamp(16px,3vw,32px) 30px;color:#6b7c80;font-size:11.5px;line-height:1.85;overflow-wrap:anywhere}
+.foot p{margin:5px 0}
+.foot b{color:#48626a}
+
+/* ---------- 工作台覆层 ---------- */
+body.overlay-open{overflow:hidden}
+.overlay{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;background:#0b222b}
+.overlayBar{
+  flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px 14px;flex-wrap:wrap;
+  padding:8px clamp(12px,2vw,22px);background:linear-gradient(108deg,#112f3a 0%,#16424b 58%,#0c5a56 100%);
+  color:#fff;border-bottom:1px solid rgba(255,255,255,.12);box-shadow:0 8px 26px rgba(0,0,0,.25);
+}
+.overlayBrand{display:flex;align-items:center;gap:10px;min-width:0;flex:1 1 260px}
+.overlayText{min-width:0}
+.overlayBar h2{margin:0;font-size:15px;line-height:1.3;letter-spacing:.3px;white-space:nowrap}
+.overlayBar h2 span{font-size:11px;font-weight:600;color:#f4cd91;margin-left:6px;letter-spacing:1px}
+.overlayBar p{margin:1px 0 0;font-size:11.5px;color:#b9d8d3;line-height:1.45;overflow-wrap:anywhere}
+.overlayActions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;flex:0 1 auto}
+.escHint{font-size:11px;color:#9fc4c0;white-space:nowrap}
+.overlayBody{position:relative;flex:1 1 auto;min-height:0;background:var(--paper);overflow:hidden}
+#wbFrame{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:var(--paper)}
+.overlayLoading{
+  position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;gap:10px;
+  background:var(--paper);color:#274b56;font-size:13px;font-weight:600;text-align:center;padding:16px;
+  transition:opacity .18s ease;
+}
+.overlayLoading.done{opacity:0;visibility:hidden;pointer-events:none}
+.spinner{width:16px;height:16px;flex:none;border-radius:50%;border:2px solid #b9cfc8;border-top-color:var(--accent);animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ---------- 响应式 ---------- */
+@media (max-width:1080px){
+  .layout{grid-template-columns:minmax(0,1fr) 320px;gap:13px}
+}
+@media (max-width:920px){
+  .layout{grid-template-columns:minmax(0,1fr);grid-template-areas:"stage" "side" "license";gap:10px}
+  .panel{display:flex;flex-direction:column;gap:10px}
+  .viewportWrap{height:clamp(300px,54vh,520px)}
+}
+@media (max-width:640px){
+  .top{padding:12px 14px;gap:10px}
+  .brand{gap:10px}
+  .mark{width:40px;height:40px;border-radius:11px;font-size:18px}
+  .brand p{display:none}
+  .topActions{width:100%;gap:7px}
+  .demoNote{font-size:10.5px;padding:4px 9px;white-space:normal;line-height:1.45}
+  #btnOpenWorkbench{flex:1 1 auto;justify-content:center;padding:8px 12px;font-size:13px}
+  .designTabs{padding:9px 12px;gap:6px}
+  .designTabs .tabLabel{display:none}
+  .tab{padding:5px 10px 5px 6px;gap:6px}
+  .tab .num{width:25px;height:25px;font-size:11.5px}
+  .tab .nm{font-size:12px;max-width:min(128px,32vw)}
+  .layout{padding:10px 8px 8px;gap:10px}
+  .stageBar{padding:8px 10px}
+  .stageSub{display:none}
+  .toolGroup{gap:5px}
+  .viewportWrap{height:clamp(280px,86vw,430px)}
+  .stageFoot{padding:7px 10px;font-size:11px;gap:4px 10px}
+  .readout{white-space:normal}
+  .panel{display:flex;flex-direction:column;gap:10px}
+  .modeBadge{left:10px;top:10px;font-size:10.5px;padding:3px 9px 3px 8px}
+  .hintPill{bottom:10px;font-size:10.5px;padding:3px 10px}
+  .fallbackNote{bottom:10px;font-size:10.5px;border-radius:12px}
+  .fallbackWrap{bottom:46px}
+  .foot{padding:4px 14px 24px}
+  .overlayBar{padding:7px 10px;gap:6px}
+  .overlayBrand{flex:1 1 100%}
+  .overlayBar h2{font-size:14px;white-space:normal}
+  .overlayActions{width:100%;justify-content:flex-end;gap:6px}
+  .escHint{display:none}
+  #btnReturnViewer{flex:1 1 auto;justify-content:center;padding:8px 10px;font-size:12.5px}
+  #btnCloseOverlay{padding:8px 10px;font-size:12.5px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important}
+  .spinner{animation:none!important}
+}

@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+
+# Build/test artifacts
+build/
+dist/
+*.partial
+*.tmp
+examples/out/
+examples/demo/work/
+dist/
+_audit/
+
+# Local / OS / editor
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
+*.lnk
+
+# Never commit secrets, weights or private assets, even accidentally.
+.env
+.env.*
+*.pem
+*.key
+*.pth
+*.pt
+*.ckpt
+*.safetensors
+*.onnx
+*.stl
+*.blend
+*.blend1
+*.zip
+*.7z
+!helmet_atlas/model/helmet_shell85_assembly_unfold.blend.7z
+*.rar
+*.pdf

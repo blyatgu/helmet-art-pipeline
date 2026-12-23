@@ -1,0 +1,16 @@
+{
+  "schema": "helmet-demo-prompts/1",
+  "note": "Newly authored neutral prompts for the synthetic demo scenes. They are NOT the private project's creative prompts; they describe only clean inpainting backgrounds for the public procedural demo (remove movable elements, keep the surrounding scenery).",
+  "model_route": "Stable Diffusion 1.5 Inpainting (local weights supplied by the caller; weights are not redistributed). Seeds in 'seeds' (default 20261222 + design id); 1024x816, 32 steps, DPM Solver, CFG 7.5.",
+  "seeds": {"01": 20261223, "02": 20261231, "03": 20261225},
+  "prompts": {
+    "01": "Retro travel poster background, sunrise sky in smooth violet to orange gradient, layered purple mountain silhouettes, green hills and a winding valley path, soft clouds, clean flat illustration, no people, no vehicles",
+    "02": "Flat vector background of a dark midnight blue night sky, tiny scattered stars, faint thin wispy clouds, smooth deep navy gradient, empty sky texture only, no objects, no lights",
+    "03": "Retro travel poster background, quiet snowy lake at night, dark pine silhouettes, pale snow mountains and smooth snow banks, still dark water, deep teal starry sky, clean flat illustration, no house, no boat"
+  },
+  "neg": {
+    "01": "text, letters, watermark, signature, logo, frame, border, people, person, car, van, camper, vehicle, hot air balloon, large sun, photo, 3d render, low quality, blurry, deformed",
+    "02": "moon, sun, planet, orb, sphere, circle, disc, ball, ring, halo, bright spot, glow, light, lamp, window, building, boat, ship, tower, person, animal, frame, border, text, watermark, photo, 3d, blurry, low quality",
+    "03": "text, letters, watermark, signature, logo, frame, border, people, person, house, cabin, hut, boat, canoe, aurora, northern lights, photo, 3d render, low quality, blurry, deformed"
+  }
+}

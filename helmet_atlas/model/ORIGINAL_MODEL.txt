@@ -1,0 +1,10 @@
+original_name: 外壳85_装配与展开.blend
+original_bytes: 108267585
+original_sha256: 5e147d3e5f4ed5f88fc8cb113a72ea3e6c53b365914bab9072d93a331978da9a
+archive_7z_name: helmet_shell85_assembly_unfold.blend.7z
+archive_7z_bytes: 76809730
+archive_7z_sha256: 4cb4e3aaf815878c3dfece7c15d9b51acd5d31a728cd173b5a340c76e7881053
+blender: 5.2.2 LTS (saved in project Blender 5.2.2)
+packed_images: none (40 images are external relative paths //贴图/<code>.png; original artwork is NOT included)
+objects: 148; meshes: 99; materials: 122; images: 40; texts: 4 (3 Python scripts + 1 usage note)
+source: 头盔数据/贴纸定制/外壳85_分片与展开/外壳85_装配与展开.blend（私有归档）

@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "helmet-art-pipeline"
+version = "1.1.0"
+description = "Source-available helmet artwork workflow: C1 seam blending, movable transparent layers, offline workbench and synthetic demo."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "LicenseRef-MITNC-1.0"
+license-files = ["LICENSE"]
+authors = [{ name = "blyatgu" }]
+keywords = ["helmet", "artwork", "uv-mapping", "image-processing", "offline-workbench", "canvas"]
+dependencies = [
+  "numpy>=1.26",
+  "Pillow>=10.1",
+  "opencv-python-headless>=4.8",
+  "reportlab>=4.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/blyatgu/helmet-art-pipeline"
+Repository = "https://github.com/blyatgu/helmet-art-pipeline"
+
+[tool.setuptools.packages.find]
+where = ["src"]

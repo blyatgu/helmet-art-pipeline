@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>__VIEWER_HEADING__ · Helmet Art Pipeline</title>
+<style>
+/*__VIEWER_CSS__*/
+</style>
+</head>
+<body data-mode="webgl">
+<a class="skipLink" href="#stagePanel">跳到三维预览</a>
+<header class="top">
+  <div class="brand">
+    <div class="mark" aria-hidden="true">览</div>
+    <div class="brandText">
+      <h1 id="viewerTitle">__VIEWER_HEADING__</h1>
+      <p>离线单文件 · 把 2:1 展开纹理包到中性椭球壳面 · 拖动观察前中缝与两侧画面</p>
+    </div>
+  </div>
+  <div class="topActions">
+    <span class="demoNote" id="demoNote">合成示例 · 中性壳面预览（非真实头盔几何）</span>
+    <button type="button" class="btn primary" id="btnOpenWorkbench" title="在嵌入的可动要素工作台中调整当前方案">
+      <span>打开可动要素工作台</span><span class="arrow" aria-hidden="true">↗</span>
+    </button>
+  </div>
+</header>
+
+<nav class="designTabs" id="designTabs" aria-label="选择方案" role="tablist"></nav>
+
+<main class="layout">
+  <section class="stagePanel" id="stagePanel" aria-label="中性壳面三维预览">
+    <div class="stageBar">
+      <div class="stageInfo">
+        <span class="liveDot" aria-hidden="true"></span>
+        <strong id="stageName">—</strong>
+        <span class="stageSub" id="stageSub">—</span>
+      </div>
+      <div class="toolGroup" role="group" aria-label="视角控制">
+        <button type="button" class="btn small iconBtn" id="btnZoomOut" aria-label="缩小" title="缩小">−</button>
+        <span class="zoomOut" id="zoomOut" aria-label="当前缩放">100%</span>
+        <button type="button" class="btn small iconBtn" id="btnZoomIn" aria-label="放大" title="放大">＋</button>
+        <button type="button" class="btn small" id="btnResetView" title="回到正前中缝、默认缩放">重置视角</button>
+      </div>
+    </div>
+    <div class="viewportWrap" id="viewportWrap">
+      <div class="stageRings" aria-hidden="true"></div>
+      <div class="shellShadow" id="shellShadow" aria-hidden="true"></div>
+      <canvas id="gl" tabindex="0" role="img" aria-label="中性壳面三维预览"></canvas>
+      <div class="fallbackWrap" id="fallbackWrap" hidden>
+        <img id="fallbackImg" alt="当前方案的 2D 展开纹理" draggable="false">
+      </div>
+      <div class="modeBadge" id="modeBadge" data-mode="webgl"><span class="modeDot" aria-hidden="true"></span><span id="modeText">正在初始化…</span></div>
+      <div class="hintPill" id="hintPill">拖动旋转 · 滚轮缩放</div>
+      <div class="fallbackNote" id="fallbackNote" hidden></div>
+    </div>
+    <div class="stageFoot">
+      <span class="readout" id="viewReadout">视角 yaw 0° · pitch 0° · 缩放 100%</span>
+      <span id="status" role="status" aria-live="polite">正在载入纹理…</span>
+    </div>
+  </section>
+
+  <aside class="panel" aria-label="方案信息与使用说明">
+    <div class="card currentCard">
+      <div class="cardHead"><h2>当前方案</h2><small id="curId">—</small></div>
+      <div class="curTitle" id="curName">—</div>
+      <p class="curDesc" id="curDesc">正在载入当前方案的展开纹理…</p>
+      <div class="thumbBox" id="thumbBox">
+        <img id="texThumb" alt="当前方案的展开纹理缩略图" hidden>
+        <span class="thumbEmpty" id="texThumbEmpty">载入中…</span>
+      </div>
+      <div class="metaRow"><span>展开纹理</span><b id="texMeta">—</b></div>
+      <div class="metaRow"><span>纹理映射</span><b>u=0.5 → 正前中缝</b></div>
+      <div class="metaRow"><span>旋转范围</span><b>yaw ±75° · pitch ±40°</b></div>
+    </div>
+
+    <div class="card howtoCard">
+      <div class="cardHead"><h2>怎么用</h2><small>全部在本机浏览器完成</small></div>
+      <ol class="steps">
+        <li><b>旋转：</b>在壳面上按住拖动；聚焦画布后也可用方向键。范围 yaw ±75° / pitch ±40°。</li>
+        <li><b>缩放：</b>鼠标滚轮或 <b>＋ / −</b> 按钮（60%–240%）；“重置视角”回到正前中缝与 100%。</li>
+        <li><b>换款：</b>点顶部方案标签即时切换纹理；<code>?design=02</code> 可直达指定款。</li>
+        <li><b>调整：</b>点“打开可动要素工作台”改可动元素；点“返回三维查看器”把工作台当前款带回这里。</li>
+      </ol>
+      <p class="hint">壳面是程序化中性椭球（伪光照），只用于观察 2:1 展开纹理在曲面上的大致走向和前中缝位置，<b>不是真实头盔几何</b>，不代表真实 UV、贴合度或量产效果。</p>
+    </div>
+  </aside>
+
+  <section class="card licenseCard" aria-label="许可与范围">
+    <div class="cardHead"><h2>许可与范围</h2><small>MITNC-1.0 · source-available，非 OSI 认证开源</small></div>
+    <p class="fine">首方代码与合成示例按 <b>MITNC-1.0</b>（MIT + NO CLAUDE；source-available，非 OSI 认证开源）提供。完整条款见本文件顶部注释与仓库根 <code>LICENSE</code>。Anthropic 及其关联方/代表方不属于被许可方。本页不含原项目美术、三维模型或第三方素材；展开纹理与脚本全部内嵌，不加载任何外站资源。</p>
+  </section>
+</main>
+
+<footer class="foot">
+  <p><b>合成示例 · 中性壳面预览（非真实头盔几何）：</b>壳面与光照由本页脚本实时绘制，仅用于演示展开纹理的曲面走向与中缝位置；不是实际头盔模型、UV 或贴合验证。纹理为随页面内嵌的 2:1 展开图（JPEG data URI）。</p>
+  <p><b>许可：</b>首方代码与合成示例按 <b>MITNC-1.0</b>（MIT + NO CLAUDE；source-available，非 OSI 认证开源）提供；完整条款见本文件顶部注释与仓库根 <code>LICENSE</code>。本页不含原项目美术、产品参考图或第三方素材；Anthropic 及其关联方/代表方不属于被许可方。</p>
+</footer>
+
+<div class="overlay" id="wbOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="wbTitle">
+  <header class="overlayBar">
+    <div class="overlayBrand">
+      <div class="mark small" aria-hidden="true">动</div>
+      <div class="overlayText">
+        <h2 id="wbTitle">可动要素工作台 <span>嵌入模式</span></h2>
+        <p id="overlaySub">正在载入工作台…</p>
+      </div>
+    </div>
+    <div class="overlayActions">
+      <span class="escHint" title="焦点在查看器界面时可按 Esc 关闭；打开覆层后默认聚焦“返回三维查看器”">Esc 关闭</span>
+      <button type="button" class="btn amber" id="btnReturnViewer" title="把工作台中当前选中的方案带回三维查看器">← 返回三维查看器</button>
+      <button type="button" class="btn ghost" id="btnCloseOverlay" aria-label="关闭工作台并返回三维查看器">关闭 ✕</button>
+    </div>
+  </header>
+  <div class="overlayBody" id="overlayBody">
+    <iframe id="wbFrame" title="可动要素工作台（嵌入模式）" allow="clipboard-write"></iframe>
+    <div class="overlayLoading" id="wbLoading" role="status"><span class="spinner" aria-hidden="true"></span><span>正在载入可动要素工作台…</span></div>
+  </div>
+</div>
+
+<script>
+/*__VIEWER_DATA__*/
+</script>
+<script>
+/*__VIEWER_JS__*/
+</script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+{
+  "schema": "helmet-pattern-spec/1",
+  "note": "Public neutral example spec for the companion-pattern drawing framework. Newly authored slate-grey geometric shapes (polygon, ellipse, arc, line, curve, star, flower, texture); it is NOT the private project's visual recipe and contains no old palette values, coordinates, pattern ops or output names. Pass it explicitly or let the framework use it as the out-of-box demo when no private spec is supplied.",
+  "canvas": {
+    "width": 160,
+    "height": 120,
+    "scale": 2,
+    "dpi": [96, 96],
+    "resample": "LANCZOS",
+    "optimize": true
+  },
+  "styles": [
+    {
+      "id": "neutral_demo",
+      "output": "neutral_demo/pattern.png",
+      "background": "paper",
+      "palette": {
+        "paper": "#f5f5f4",
+        "ink": "#3f4a56",
+        "slate": "#8a99a8",
+        "pale": "#c9d2db"
+      },
+      "ops": [
+        {"op": "polygon", "points": [[10, 10], [150, 10], [150, 110], [10, 110]], "fill": "pale"},
+        {"op": "ellipse", "box": [24, 24, 72, 96], "fill": "slate"},
+        {"op": "arc", "box": [88, 24, 136, 72], "start": 170, "end": 350, "fill": "ink", "width": 2},
+        {"op": "line", "points": [[24, 60], [136, 60]], "fill": "ink", "width": 2},
+        {"op": "curve", "p0": [80, 80], "p1": [90, 50], "p2": [120, 50], "p3": [140, 80], "fill": "ink", "width": 2},
+        {"op": "star", "x": 120, "y": 36, "r": 10, "fill": "ink"},
+        {"op": "flower", "x": 40, "y": 88, "r": 12, "petal": "slate", "center": "paper", "rot": 0.2},
+        {"op": "texture", "seed": 7, "colors": ["slate", "pale"], "count": 60, "margin": 5, "density": 0.5, "radii": [0.6, 1.0]}
+      ]
+    }
+  ]
+}

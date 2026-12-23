@@ -1,0 +1,13 @@
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.gif binary
+*.cmd text eol=crlf
+*.bat text eol=crlf
+*.html linguist-detectable=true
+*.md linguist-documentation=true
+examples/demo/** linguist-generated=true
+docs/assets/*.jpg binary
+docs/assets/*.png binary
